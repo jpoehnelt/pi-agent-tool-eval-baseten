@@ -1,0 +1,35 @@
+model_name: TS-Guard L4
+description: >
+  TS-Guard: Step-level tool invocation safety guardrail for AI agents.
+  Fine-tuned Qwen 2.5 7B via multi-task GRPO reinforcement learning.
+
+requirements:
+  - vllm>=0.7.0
+  - torch>=2.1.0
+  - transformers>=4.40.0
+
+resources:
+  cpu: "4"
+  memory: 24Gi
+  use_gpu: true
+  accelerator: L4
+
+model_metadata:
+  model_path: MurrayTom/TS-Guard
+  # To deploy on T4 with AWQ quantization:
+  # 1. Run: python scripts/quantize.py --push-to your-username/ts-guard-awq
+  # 2. Uncomment below and change accelerator to T4:
+  # model_path: your-username/ts-guard-awq
+  # quantization: awq
+  tags:
+    - safety
+    - agent-security
+    - tool-invocation
+    - TS-Guard
+    - ToolSafe
+
+secrets:
+  hf_access_token: "set-at-deploy-time"
+
+runtime:
+  predict_concurrency: 4

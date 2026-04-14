@@ -1,0 +1,48 @@
+{
+  "name": "pi-agent-tool-eval-baseten",
+  "version": "1.0.0",
+  "description": "Zero-Trust Tool Interceptor: TS-Guard safety gateway for pi-agent-core powered by Baseten",
+  "type": "module",
+  "scripts": {
+    "build": "vp build",
+    "demo": "vp exec tsx src/demo.ts",
+    "test": "vp test run",
+    "typecheck": "tsc --noEmit",
+    "dev": "vp dev",
+    "check": "vp check",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "pi": "pi -e ./src/pi-extension.ts",
+    "preview": "vp preview"
+  },
+  "dependencies": {
+    "@mariozechner/pi-agent-core": "^0.67.1",
+    "@mariozechner/pi-ai": "^0.67.1",
+    "@sinclair/typebox": "^0.34.0",
+    "dotenv": "^16.4.0"
+  },
+  "pi": {
+    "extensions": [
+      "./src/pi-extension.ts"
+    ]
+  },
+  "devDependencies": {
+    "@mariozechner/pi-coding-agent": "^0.67.1",
+    "@types/node": "^22.0.0",
+    "@voidzero-dev/vite-plus-core": "latest",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite-plus": "latest",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+      "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.33.0"
+}
